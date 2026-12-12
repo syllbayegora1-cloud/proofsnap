@@ -3,6 +3,17 @@ export const DEFAULT_BRAND_COLOR = "#10b981";
 export const DEFAULT_WELCOME_MESSAGE =
   "Votre retour aide cette activité à s’améliorer et permet à d’autres personnes de faire le bon choix.";
 
+/** Offre Pro (SaasPay). */
+export const PRO_PRICE_LABEL = "5 000 FCFA";
+export const PRO_PRICE_PERIOD = "/ mois";
+export const PRO_PAYMENT_METHODS =
+  "Paiement Mobile Money (Wave, Orange Money) & Carte via SaasPay";
+export const PRO_BENEFITS = [
+  "Témoignages illimités",
+  "Suppression de la mention « Propulsé par ProofSnap »",
+  "Mur d’amour et widget illimités"
+] as const;
+
 export function makeSlug(value: string) {
   return value
     .toLowerCase()
@@ -30,6 +41,19 @@ export function wallUrl(slug: string) {
 
 export function embedUrl(slug: string) {
   return siteUrl(`/embed/${slug}`);
+}
+
+/**
+ * URL de paiement SaasPay avec l'e-mail du client pré-rempli.
+ * Permet à SaasPay de rapprocher automatiquement le paiement du bon espace.
+ */
+export function proCheckoutUrl(email?: string | null, explicitBase?: string) {
+  const base = explicitBase ?? process.env.NEXT_PUBLIC_PRO_PAYMENT_URL ?? "";
+  const trimmed = base.trim();
+  if (!trimmed) return "";
+  if (!email) return trimmed;
+  const separator = trimmed.includes("?") ? "&" : "?";
+  return `${trimmed}${separator}email=${encodeURIComponent(email)}`;
 }
 
 export function storagePublicUrl(bucket: string, path: string | null | undefined) {

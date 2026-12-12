@@ -9,13 +9,19 @@ import {
   MessageSquareQuote,
   Palette,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  Wallet
 } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { HeroPreview } from "@/components/landing/hero-preview";
 import { Stars } from "@/components/public/stars";
-
-const proUrl = process.env.NEXT_PUBLIC_PRO_PAYMENT_URL || "/signup";
+import { ProUpgradeLink } from "@/components/pro-upgrade-link";
+import {
+  PRO_BENEFITS,
+  PRO_PAYMENT_METHODS,
+  PRO_PRICE_LABEL,
+  PRO_PRICE_PERIOD
+} from "@/lib/utils";
 
 const wallSamples = [
   {
@@ -253,17 +259,25 @@ export default function Home() {
               <article className="price-card price-card-pro">
                 <span className="price-badge">Recommandé</span>
                 <h3 className="price-name">Pro</h3>
-                <div className="price-value">Illimité <span>témoignages</span></div>
+                <div className="price-value">
+                  {PRO_PRICE_LABEL} <span>{PRO_PRICE_PERIOD}</span>
+                </div>
                 <ul className="price-list">
-                  <li><Check size={16} aria-hidden="true" /> Témoignages illimités</li>
-                  <li><Check size={16} aria-hidden="true" /> Signature ProofSnap masquée</li>
+                  {PRO_BENEFITS.map((benefit) => (
+                    <li key={benefit}>
+                      <Check size={16} aria-hidden="true" /> {benefit}
+                    </li>
+                  ))}
                   <li><Check size={16} aria-hidden="true" /> Logo et couleur personnalisés</li>
-                  <li><Check size={16} aria-hidden="true" /> Widget intégrable sur votre site</li>
                 </ul>
-                <a className="button button-primary button-full" href={proUrl}>
+                <ProUpgradeLink className="button button-primary button-full" fallbackHref="/signup">
                   Passer en Pro
                   <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                </ProUpgradeLink>
+                <p className="price-payment">
+                  <Wallet size={14} aria-hidden="true" />
+                  {PRO_PAYMENT_METHODS}
+                </p>
               </article>
             </div>
           </div>

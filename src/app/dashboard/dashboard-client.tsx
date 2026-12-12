@@ -14,11 +14,22 @@ import {
   Palette,
   RefreshCw,
   Settings2,
-  Sparkles
+  Sparkles,
+  Wallet
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { Testimonial, Workspace } from "@/types/database";
-import { FREE_PLAN_LIMIT, embedUrl, publicUrl, wallUrl } from "@/lib/utils";
+import {
+  FREE_PLAN_LIMIT,
+  PRO_BENEFITS,
+  PRO_PAYMENT_METHODS,
+  PRO_PRICE_LABEL,
+  PRO_PRICE_PERIOD,
+  embedUrl,
+  proCheckoutUrl,
+  publicUrl,
+  wallUrl
+} from "@/lib/utils";
 import { Brand } from "@/components/brand";
 import { EmbedModal } from "@/components/dashboard/embed-modal";
 import { SettingsPanel } from "@/components/dashboard/settings-panel";
@@ -349,6 +360,7 @@ export function DashboardClient({
               isPro={workspace.is_pro}
               used={used}
               remaining={remaining}
+              email={email}
               onUpgradeHref={process.env.NEXT_PUBLIC_PRO_PAYMENT_URL}
             />
             <section className="panel">
@@ -426,11 +438,13 @@ function PlanCard({
   isPro,
   used,
   remaining,
+  email,
   onUpgradeHref
 }: {
   isPro: boolean;
   used: number;
   remaining: number;
+  email?: string;
   onUpgradeHref?: string;
 }) {
   if (isPro) {
@@ -440,19 +454,28 @@ function PlanCard({
           <span className="plan-name">Plan actuel</span>
           <Crown size={18} aria-hidden="true" />
         </div>
-        <p className="plan-price">Pro</p>
-        <p className="plan-note">Merci de soutenir ProofSnap. Votre espace est sans limite.</p>
+        <p className="plan-price">
+          {PRO_PRICE_LABEL} <small>{PRO_PRICE_PERIOD}</small>
+        </p>
+        <p className="plan-note">Votre abonnement Pro est actif. Merci de soutenir ProofSnap.</p>
         <ul className="plan-features">
-          <li><BadgeCheck size={14} aria-hidden="true" /> Témoignages illimités</li>
-          <li><BadgeCheck size={14} aria-hidden="true" /> Signature ProofSnap masquée</li>
-          <li><BadgeCheck size={14} aria-hidden="true" /> Widget et mur d’amour personnalisés</li>
+          {PRO_BENEFITS.map((benefit) => (
+            <li key={benefit}>
+              <BadgeCheck size={14} aria-hidden="true" /> {benefit}
+            </li>
+          ))}
         </ul>
+        <p className="plan-payment" style={{ color: "rgba(255, 255, 255, 0.6)" }}>
+          <Wallet size={13} aria-hidden="true" />
+          Renouvellement via SaasPay.
+        </p>
       </section>
     );
   }
 
   const ratio = Math.min(100, (used / FREE_PLAN_LIMIT) * 100);
   const full = used >= FREE_PLAN_LIMIT;
+  const checkoutHref = proCheckoutUrl(email, onUpgradeHref);
 
   return (
     <section className="plan-card">
@@ -475,23 +498,39 @@ function PlanCard({
           <div className={`progress-bar${full ? " is-full" : ""}`} style={{ width: `${ratio}%` }} />
         </div>
       </div>
-      {onUpgradeHref ? (
-        <a className="button button-primary button-full upgrade-button" href={onUpgradeHref}>
-          <Crown size={15} aria-hidden="true" />
-          Passer en Pro
-        </a>
-      ) : (
-        <button className="button button-primary button-full upgrade-button" disabled title="Lien de paiement non configuré">
-          <Crown size={15} aria-hidden="true" />
-          Passer en Pro
-        </button>
-      )}
-      <p className="field-hint" style={{ marginTop: 8, textAlign: "center" }}>
-        {onUpgradeHref ? "Paiement sécurisé, sans engagement." : "NEXT_PUBLIC_PRO_PAYMENT_URL n’est pas configurée."}
-      </p>
-      <p className="field-hint" style={{ marginTop: 10, textAlign: "center" }}>
-        Signature ProofSnap affichée sur vos pages publiques.
-      </p>
+
+      <div className="upgrade-offer">
+        <p className="upgrade-price">
+          {PRO_PRICE_LABEL} <small>{PRO_PRICE_PERIOD}</small>
+        </p>
+        <ul className="upgrade-benefits">
+          {PRO_BENEFITS.map((benefit) => (
+            <li key={benefit}>
+              <BadgeCheck size={13} aria-hidden="true" /> {benefit}
+            </li>
+          ))}
+        </ul>
+        <p className="plan-payment">
+          <Wallet size={13} aria-hidden="true" />
+          {PRO_PAYMENT_METHODS}
+        </p>
+        {checkoutHref ? (
+          <a className="button button-primary button-full upgrade-button" href={checkoutHref}>
+            <Crown size={15} aria-hidden="true" />
+            Passer en Pro
+          </a>
+        ) : (
+          <button className="button button-primary button-full upgrade-button" disabled title="Lien de paiement non configuré">
+            <Crown size={15} aria-hidden="true" />
+            Passer en Pro
+          </button>
+        )}
+        <p className="field-hint" style={{ marginTop: 8, textAlign: "center" }}>
+          {checkoutHref
+            ? "Paiement sécurisé, sans engagement."
+            : "NEXT_PUBLIC_PRO_PAYMENT_URL n’est pas configurée."}
+        </p>
+      </div>
     </section>
   );
 }

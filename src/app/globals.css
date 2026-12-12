@@ -309,6 +309,11 @@ code, pre { font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monosp
 .price-list { display: grid; gap: 10px; margin: 22px 0 24px; padding: 0; list-style: none; }
 .price-list li { display: flex; gap: 8px; align-items: flex-start; color: var(--text); font-size: 0.9rem; }
 .price-list svg { flex: none; margin-top: 2px; color: var(--brand); }
+.price-payment {
+  display: flex; align-items: flex-start; gap: 7px;
+  margin-top: 14px; color: var(--muted); font-size: 0.78rem; line-height: 1.5;
+}
+.price-payment svg { flex: none; margin-top: 2px; color: var(--brand-ink); }
 
 .cta-band { padding: 76px 0; }
 .cta-inner {
@@ -692,6 +697,21 @@ code, pre { font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monosp
 .plan-features { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
 .plan-features li { display: flex; align-items: flex-start; gap: 7px; color: rgba(255, 255, 255, 0.82); font-size: 0.78rem; }
 .plan-features svg { flex: none; margin-top: 2px; color: #7ce3b4; }
+
+.upgrade-offer { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.upgrade-price { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.03em; }
+.upgrade-price small { font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.upgrade-benefits {
+  display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none;
+  color: var(--text); font-size: 0.78rem; line-height: 1.45;
+}
+.upgrade-benefits li { display: flex; align-items: flex-start; gap: 6px; }
+.upgrade-benefits svg { flex: none; margin-top: 2px; color: var(--brand); }
+.plan-payment {
+  display: flex; align-items: flex-start; gap: 6px;
+  margin-top: 11px; color: var(--muted); font-size: 0.72rem; line-height: 1.5;
+}
+.plan-payment svg { flex: none; margin-top: 2px; }
 
 .settings-layout { display: grid; grid-template-columns: minmax(0, 1fr) 276px; gap: 18px; align-items: start; }
 .settings-card { padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
