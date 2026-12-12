@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { DEFAULT_WELCOME_MESSAGE, FREE_PLAN_LIMIT, initials, safeBrandColor, storagePublicUrl } from "@/lib/utils";
+import { DEFAULT_WELCOME_MESSAGE, FREE_PLAN_LIMIT, brandTextColor, initials, safeBrandColor, storagePublicUrl } from "@/lib/utils";
 import { PoweredBy } from "@/components/public/powered-by";
 import { PublicTestimonialForm } from "./testimonial-form";
 
@@ -28,7 +28,7 @@ export default async function PublicReviewPage({
   const limitReached = workspace.is_pro !== true && testimonialCount >= FREE_PLAN_LIMIT;
 
   return (
-    <main className="public-shell" style={{ "--brand": brand } as CSSProperties}>
+    <main className="public-shell" style={{ "--brand": brand, "--brand-on": brandTextColor(brand) } as CSSProperties}>
       <div className="public-bg" aria-hidden="true" />
       <div className="container public-container">
         <header className="public-header">

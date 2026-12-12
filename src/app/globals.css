@@ -887,3 +887,79 @@ code, pre { font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monosp
     transition-duration: 0.01ms !important; scroll-behavior: auto !important;
   }
 }
+
+
+/* ProofSnap v2 responsive polish and clearer interactions */
+:root { --brand-on: #ffffff; }
+.button-primary { color: var(--brand-on, #ffffff); }
+.brand-mark, .workspace-logo-mark { color: var(--brand-on, #ffffff); }
+.feature-card, .step-card, .price-card, .mock-card, .link-card, .stat, .plan-card,
+.settings-card, .wall-card, .collect-card, .success-card {
+  box-shadow: 0 8px 28px -22px rgba(13, 35, 25, .28);
+}
+.feature-card, .step-card, .price-card, .wall-card {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.feature-card:hover, .step-card:hover, .price-card:hover, .wall-card:hover {
+  border-color: color-mix(in srgb, var(--brand) 24%, var(--line));
+  box-shadow: 0 16px 34px -25px rgba(13, 35, 25, .34);
+}
+.link-card, .linkbox, .dash-main, .dash-aside, .dash-layout { min-width: 0; }
+.copy-button { min-width: 88px; min-height: 36px; font-weight: 700; }
+.copy-button.is-copied, .button.is-copied {
+  background: #e9f8f0; border-color: #b8e7ce; color: #087443;
+}
+.usage { padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: #fbfdfc; }
+.progress { height: 9px; }
+.plan-card:not(.plan-card-pro) { border-color: #dce8e1; }
+.upgrade-button { min-height: 46px; box-shadow: 0 8px 18px -12px rgba(8, 116, 67, .55); }
+.workspace-logo-img { width: 52px; height: 52px; object-fit: contain; padding: 4px; border-radius: 15px; background: #fff; border: 1px solid var(--line); }
+.rating { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.rating button.rating-star {
+  display: inline-grid; place-items: center; width: 48px; height: 48px; min-width: 48px;
+  padding: 0; border: 1px solid transparent; border-radius: 12px; background: #fff;
+  color: #d5ddd8; font-size: 2rem; line-height: 1; cursor: pointer;
+  touch-action: manipulation; transition: color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+.rating button.rating-star.active { color: #e3a326; background: #fff8e8; border-color: #f6e3b8; }
+.rating button.rating-star:hover { transform: translateY(-2px); }
+.rating button.rating-star:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent); outline-offset: 2px; }
+.collect-card { width: min(100%, 680px); margin-inline: auto; }
+.collect-card textarea, .collect-card input:not([type="file"]) { min-width: 0; width: 100%; }
+.success-card { width: min(100%, 620px); margin: 30px auto; text-align: center; }
+.success-card h2 { font-size: clamp(1.45rem, 4vw, 1.9rem); }
+.success-card > p { max-width: 470px; margin: 10px auto 0; color: var(--muted); line-height: 1.7; }
+.wall-card { position: relative; }
+.wall-quote, .embed-quote { overflow-wrap: anywhere; }
+.wall-person, .person-meta, .embed-person > div { min-width: 0; }
+.person-meta small, .embed-person small { overflow-wrap: anywhere; }
+.embed-root { width: 100%; max-width: 100%; min-height: 0; padding: 4px; overflow-x: clip; background: transparent; }
+.embed-grid, .embed-card { min-width: 0; max-width: 100%; }
+.embed-card { overflow-wrap: anywhere; }
+.embed-powered { margin: 12px 0 4px; }
+.dash-shell { overflow-x: clip; }
+.panel, .plan-card, .testimonial-wrap { min-width: 0; }
+.tabs { scrollbar-width: thin; }
+@media (max-width: 760px) {
+  .dash-shell { padding-top: 24px; padding-bottom: 40px; }
+  .dash-header-inner { min-height: 62px; }
+  .dash-heading-actions .button { min-width: 0; }
+  .linkbox { align-items: stretch; }
+  .linkbox code { align-self: center; }
+  .plan-card { padding: 18px; }
+  .collect-hero { padding-inline: 4px; }
+  .collect-title { font-size: clamp(1.85rem, 8vw, 2.45rem); }
+  .wall-grid { columns: 1; }
+  .embed-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 761px) and (max-width: 1023px) {
+  .wall-grid { columns: 2; }
+  .embed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .embed-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-card:hover, .step-card:hover, .price-card:hover, .wall-card:hover,
+  .rating button.rating-star:hover { transform: none; }
+}

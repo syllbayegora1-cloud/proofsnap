@@ -125,7 +125,7 @@ export function PublicTestimonialForm({
                 role="radio"
                 aria-checked={rating === value}
                 aria-label={`${value} étoile${value > 1 ? "s" : ""} sur 5`}
-                className={active ? "active" : ""}
+                className={`rating-star${active ? " active" : ""}`}
                 onMouseEnter={() => setHoverRating(value)}
                 onFocus={() => setHoverRating(value)}
                 onBlur={() => setHoverRating(0)}

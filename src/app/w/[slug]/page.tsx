@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Heart, MessageSquareQuote } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { formatMonthYear, initials, safeBrandColor, storagePublicUrl } from "@/lib/utils";
+import { brandTextColor, formatMonthYear, initials, safeBrandColor, storagePublicUrl } from "@/lib/utils";
 import { PoweredBy } from "@/components/public/powered-by";
 import { PublicAvatar } from "@/components/public/avatar";
 import { Stars } from "@/components/public/stars";
@@ -30,7 +30,7 @@ export default async function PublicWallPage({
   const logo = storagePublicUrl("logos", wall.logo_url);
 
   return (
-    <main className="public-shell wall-shell" style={{ "--brand": brand } as CSSProperties}>
+    <main className="public-shell wall-shell" style={{ "--brand": brand, "--brand-on": brandTextColor(brand) } as CSSProperties}>
       <div className="container wall-container">
         <header className="wall-header">
           <Link href={`/w/${wall.slug}`} className="workspace-id">

@@ -318,10 +318,11 @@ export function DashboardClient({
                     <code>{links.embed}</code>
                     <button
                       type="button"
-                      className="button button-secondary button-small copy-button"
+                      className={`button button-secondary button-small copy-button${copied === "embed" ? " is-copied" : ""}`}
+                      aria-live="polite"
                       onClick={() => copy(links.embed, "embed")}
                     >
-                      {copied === "embed" ? "Copié !" : "Copier l’URL"}
+                      {copied === "embed" ? "Copié ✓" : "Copier l’URL"}
                     </button>
                   </div>
                   <div className="wall-actions" style={{ justifyContent: "flex-start", marginTop: 14 }}>
@@ -361,7 +362,7 @@ export function DashboardClient({
               </p>
               <button className="button button-soft button-full" style={{ marginTop: 14 }} onClick={() => copy(links.wall, "wall")}>
                 <Heart size={15} aria-hidden="true" />
-                {copied === "wall" ? "Lien copié !" : "Copier mon mur d’amour"}
+                {copied === "wall" ? "Lien copié ✓" : "Copier mon mur d’amour"}
               </button>
             </section>
           </aside>
@@ -403,8 +404,8 @@ function PublicLinkCard({
       <p>{description}</p>
       <div className="linkbox">
         <code>{value}</code>
-        <button type="button" className="button button-secondary button-small copy-button" onClick={onCopy}>
-          {copied ? "Copié !" : "Copier"}
+        <button type="button" className={`button button-secondary button-small copy-button${copied ? " is-copied" : ""}`} onClick={onCopy} aria-live="polite">
+          {copied ? "Copié ✓" : "Copier"}
         </button>
       </div>
       <a

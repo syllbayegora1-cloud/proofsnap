@@ -1,5 +1,5 @@
 export const FREE_PLAN_LIMIT = 5;
-export const DEFAULT_BRAND_COLOR = "#0f8a62";
+export const DEFAULT_BRAND_COLOR = "#10b981";
 export const DEFAULT_WELCOME_MESSAGE =
   "Votre retour aide cette activité à s’améliorer et permet à d’autres personnes de faire le bon choix.";
 
@@ -59,4 +59,18 @@ export function formatMonthYear(value: string) {
   } catch {
     return "";
   }
+}
+
+
+/** Selects the higher-contrast foreground for the configured brand color. */
+export function brandTextColor(color: string) {
+  const safe = safeBrandColor(color);
+  const channels = [1, 3, 5].map((offset) => {
+    const value = Number.parseInt(safe.slice(offset, offset + 2), 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  const whiteContrast = 1.05 / (luminance + 0.05);
+  const darkContrast = (luminance + 0.05) / 0.05;
+  return whiteContrast >= darkContrast ? "#ffffff" : "#102019";
 }

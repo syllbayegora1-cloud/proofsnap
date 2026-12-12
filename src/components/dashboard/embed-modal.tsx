@@ -87,9 +87,9 @@ export function EmbedModal({
           </div>
           <code className="code-block">{code}</code>
           <div className="modal-actions">
-            <button type="button" className="button button-primary" onClick={copyCode}>
+            <button type="button" className={`button button-primary${copied ? " is-copied" : ""}`} onClick={copyCode} aria-live="polite">
               {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-              {copied ? "Code copié !" : "Copier le code HTML"}
+              {copied ? "Code copié ✓" : "Copier le code HTML"}
             </button>
             <button type="button" className="button button-secondary" onClick={onClose}>
               Fermer

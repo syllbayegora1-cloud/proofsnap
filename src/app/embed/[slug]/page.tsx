@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { safeBrandColor } from "@/lib/utils";
+import { brandTextColor, safeBrandColor } from "@/lib/utils";
 import { PublicAvatar } from "@/components/public/avatar";
 import { Stars } from "@/components/public/stars";
 import type { PublicWallTestimonial } from "@/types/database";
@@ -27,8 +27,8 @@ export default async function EmbedPage({
   const brand = safeBrandColor(wall.brand_color);
 
   return (
-    <main className="embed-root" style={{ "--brand": brand } as CSSProperties}>
-      <style>{`html,body{background:transparent!important;margin:0}`}</style>
+    <main className="embed-root" style={{ "--brand": brand, "--brand-on": brandTextColor(brand) } as CSSProperties}>
+      <style>{`html,body{background:transparent!important;margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important}#__next{width:100%;max-width:100%;overflow-x:hidden}`}</style>
       {testimonials.length === 0 ? (
         <div className="embed-empty">
           Les témoignages de {wall.name} apparaîtront ici après validation.
