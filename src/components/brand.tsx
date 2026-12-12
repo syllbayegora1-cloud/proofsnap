@@ -1,4 +1,10 @@
 import Link from "next/link";
+
 export function Brand() {
-  return <Link href="/" className="brand"><span className="brand-mark">P</span><span>ProofSnap</span></Link>;
+  return (
+    <Link href="/" className="brand" aria-label="ProofSnap — accueil">
+      <span className="brand-mark" aria-hidden="true">P</span>
+      <span className="brand-word">ProofSnap</span>
+    </Link>
+  );
 }

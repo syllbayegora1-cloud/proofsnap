@@ -9,6 +9,9 @@ export interface Database {
           owner_id: string;
           name: string;
           slug: string;
+          welcome_message: string | null;
+          brand_color: string;
+          logo_url: string | null;
           is_pro: boolean;
           pro_expires_at: string | null;
           created_at: string;
@@ -18,6 +21,9 @@ export interface Database {
           owner_id: string;
           name: string;
           slug: string;
+          welcome_message?: string | null;
+          brand_color?: string;
+          logo_url?: string | null;
           is_pro?: boolean;
           pro_expires_at?: string | null;
           created_at?: string;
@@ -27,6 +33,9 @@ export interface Database {
           owner_id?: string;
           name?: string;
           slug?: string;
+          welcome_message?: string | null;
+          brand_color?: string;
+          logo_url?: string | null;
           is_pro?: boolean;
           pro_expires_at?: string | null;
           created_at?: string;
@@ -77,7 +86,28 @@ export interface Database {
     Functions: {
       get_public_workspace_by_slug: {
         Args: { requested_slug: string };
-        Returns: { id: string; name: string; slug: string }[];
+        Returns: {
+          id: string;
+          name: string;
+          slug: string;
+          welcome_message: string | null;
+          brand_color: string;
+          logo_url: string | null;
+          is_pro: boolean;
+          testimonial_count: number;
+        }[];
+      };
+      get_public_wall_by_slug: {
+        Args: { requested_slug: string };
+        Returns: {
+          id: string;
+          name: string;
+          slug: string;
+          logo_url: string | null;
+          brand_color: string;
+          is_pro: boolean;
+          testimonials: PublicWallTestimonial[];
+        }[];
       };
     };
     Enums: Record<string, never>;
@@ -88,3 +118,17 @@ export interface Database {
 
 export type Workspace = Database["public"]["Tables"]["workspaces"]["Row"];
 export type Testimonial = Database["public"]["Tables"]["testimonials"]["Row"];
+export type PublicWorkspace =
+  Database["public"]["Functions"]["get_public_workspace_by_slug"]["Returns"][number];
+export type PublicWall = Database["public"]["Functions"]["get_public_wall_by_slug"]["Returns"][number];
+
+export interface PublicWallTestimonial {
+  id: string;
+  rating: number;
+  customer_name: string;
+  customer_role: string | null;
+  company: string | null;
+  content: string;
+  avatar_path: string | null;
+  created_at: string;
+}
