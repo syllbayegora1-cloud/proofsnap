@@ -13,7 +13,6 @@ import {
   Wallet
 } from "lucide-react";
 import { Brand } from "@/components/brand";
-import { HeroPreview } from "@/components/landing/hero-preview";
 import { Stars } from "@/components/public/stars";
 import { ProUpgradeLink } from "@/components/pro-upgrade-link";
 import {
@@ -39,7 +38,13 @@ const wallSamples = [
   {
     text: "La qualité est là, l’accueil aussi. Mes amies ont adoré leur commande.",
     name: "Aïcha B.",
-    role: "Cliente fidèle",
+    role: "Cliente fidèle · Abidjan",
+    rating: 5
+  },
+  {
+    text: "Une expérience simple et rassurante. Je recommande cette équipe à tous mes proches.",
+    name: "Moussa K.",
+    role: "Client · Dakar",
     rating: 5
   }
 ];
@@ -54,7 +59,7 @@ export default function Home() {
             <a href="#fonctionnalites" className="nav-hide">Fonctionnalités</a>
             <a href="#mur" className="nav-hide">Mur d’amour</a>
             <a href="#tarifs" className="nav-hide">Tarifs</a>
-            <Link href="/login">Connexion</Link>
+            <Link href="/login">Mon espace</Link>
             <Link className="button button-primary button-small" href="/signup">
               Créer mon espace
             </Link>
@@ -92,8 +97,18 @@ export default function Home() {
                 <span><Check size={14} aria-hidden="true" /> Prêt en 2 minutes</span>
               </div>
             </div>
-            <div id="apercu">
-              <HeroPreview />
+            <div id="apercu" className="hero-photo-wrap">
+              <div
+                className="hero-photo"
+                role="img"
+                aria-label="Commerçante souriante dans sa boutique de tissus wax"
+              >
+                <span className="hero-photo-note">
+                  <span className="hero-photo-stars" aria-hidden="true">★★★★★</span>
+                  <span>« Une équipe à l’écoute, un résultat qui dépasse mes attentes. »</span>
+                  <strong>Aminata D. · Atelier Awa</strong>
+                </span>
+              </div>
             </div>
           </div>
         </section>
@@ -247,7 +262,7 @@ export default function Home() {
             <div className="pricing-grid">
               <article className="price-card">
                 <h3 className="price-name">Gratuit</h3>
-                <div className="price-value">0 <span>pour toujours</span></div>
+                <div className="price-value">0 FCFA <span>pour toujours</span></div>
                 <ul className="price-list">
                   <li><Check size={16} aria-hidden="true" /> 5 témoignages</li>
                   <li><Check size={16} aria-hidden="true" /> Page de collecte personnalisable</li>
@@ -315,7 +330,7 @@ export default function Home() {
               <a href="#fonctionnalites">Fonctionnalités</a>
               <a href="#mur">Mur d’amour</a>
               <a href="#tarifs">Tarifs</a>
-              <Link href="/login">Connexion</Link>
+              <Link href="/login">Mon espace</Link>
               <Link href="/signup">Créer un espace</Link>
             </nav>
           </div>
